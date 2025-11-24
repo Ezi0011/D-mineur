@@ -1,0 +1,98 @@
+﻿<Window x:Class="MinesweeperWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MinesweeperWPF"
+        mc:Ignorable="d"
+        Title="💣 Nicolas Langlois - Démineur Explosif 💥"
+        Background="#0B0C10"
+        WindowStartupLocation="CenterScreen">
+
+    <!-- Styles et ressources visuelles -->
+    <Window.Resources>
+
+        <!-- Fond dégradé de la bannière -->
+        <LinearGradientBrush x:Key="HeaderBackground" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#FFEA4335" Offset="0"/>
+            <GradientStop Color="#FFFBBC05" Offset="0.5"/>
+            <GradientStop Color="#FF34A853" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Style des boutons de cases du démineur -->
+        <Style x:Key="CellButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#22263F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- Survol -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#303A6A"/>
+                            </Trigger>
+                            <!-- Clic -->
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#191F3B"/>
+                            </Trigger>
+                            <!-- Bouton désactivé (au cas où) -->
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Bannière du jeu -->
+        <Border Grid.Row="0"
+                Background="{StaticResource HeaderBackground}"
+                Padding="10"
+                SnapsToDevicePixels="True">
+            <StackPanel Orientation="Vertical"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                <TextBlock Text="💣 LE SUPER DEMINEUR !!! 💣"
+                           FontFamily="Impact"
+                           FontSize="40"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           TextAlignment="Center"
+                           Margin="0,0,0,2"/>
+                <TextBlock
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="#FFEFEFEF"
+                           TextAlignment="Center"
+                           Opacity="0.9"><Run Language="fr-fr" Text="By Nicolas Langlois"/></TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!-- Zone de jeu -->
+        <Grid x:Name="GRDGame"
+              Grid.Row="1"
+              Margin="16"
+              Loaded="GRDGame_Loaded"
+              Background="#101322" />
+    </Grid>
+</Window>
