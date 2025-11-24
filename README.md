@@ -2,7 +2,7 @@
 
 ## 📋 Description du Projet
 
-Ce projet est une implémentation complète du célèbre jeu du **Démineur** (Minesweeper) développé en **C#** avec **WPF** (Windows Presentation Foundation). Il a été réalisé dans le cadre de travaux pratiques d'Interface Homme-Machine à l'IUT, visant à approfondir la maîtrise de la création dynamique de contrôles et des algorithmes récursifs.
+Ce projet est une implémentation complète du célèbre jeu du **Démineur** (Minesweeper) développé en **C#** avec **WPF** (Windows Presentation Foundation). Il a été réalisé dans le cadre de travaux pratiques d'Interface Homme-Machine à l'IUT d'Orsay, visant à approfondir la maîtrise de la création dynamique de contrôles et des algorithmes récursifs.
 
 Le Démineur est un jeu de logique où le joueur doit révéler toutes les cases d'une grille qui ne contiennent pas de bombes, en utilisant des indices numériques pour déduire l'emplacement des mines.
 
